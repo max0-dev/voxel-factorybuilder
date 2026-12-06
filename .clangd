@@ -1,0 +1,5 @@
+# The vs2026 configure preset writes build/vs2026/clangd/<Config>/compile_commands.json (see cmake/ClangdDatabase.cmake).
+CompileFlags:
+  CompilationDatabase: build/vs2026/clangd/Debug
+Diagnostics:
+  UnusedIncludes: Strict

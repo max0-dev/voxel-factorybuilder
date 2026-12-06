@@ -1,0 +1,49 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 31, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "vs2026",
+      "displayName": "Visual Studio 2026 (multi-config)",
+      "description": "One configure for every config: writes build/vs2026/template.slnx and the compile_commands.json clangd reads (build/vs2026/clangd/<Config>). Programs land in out/<Config>",
+      "generator": "Visual Studio 18 2026",
+      "architecture": { "value": "x64", "strategy": "set" },
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" },
+      "cacheVariables": {
+        "CMAKE_CONFIGURATION_TYPES": "Debug;Release;RelWithDebInfo"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "debug", "displayName": "Debug", "configurePreset": "vs2026", "configuration": "Debug" },
+    { "name": "release", "displayName": "Release", "configurePreset": "vs2026", "configuration": "Release" },
+    { "name": "relwithdebinfo", "displayName": "RelWithDebInfo", "configurePreset": "vs2026", "configuration": "RelWithDebInfo" }
+  ],
+  "workflowPresets": [
+    {
+      "name": "debug",
+      "displayName": "Debug: configure, build",
+      "steps": [
+        { "type": "configure", "name": "vs2026" },
+        { "type": "build", "name": "debug" }
+      ]
+    },
+    {
+      "name": "release",
+      "displayName": "Release: configure, build",
+      "steps": [
+        { "type": "configure", "name": "vs2026" },
+        { "type": "build", "name": "release" }
+      ]
+    },
+    {
+      "name": "relwithdebinfo",
+      "displayName": "RelWithDebInfo: configure, build",
+      "steps": [
+        { "type": "configure", "name": "vs2026" },
+        { "type": "build", "name": "relwithdebinfo" }
+      ]
+    }
+  ]
+}
