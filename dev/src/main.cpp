@@ -1,8 +1,9 @@
-#include "voxfab/Core.h"
-
-#include <fmt/base.h>
+#include "Logging/DevLog.h"
+#include "voxfab/App/App.h"
 
 int main() {
-    fmt::println("Hello from fmt in dev");
-    VoxfabCore::PrintGreeting("core");
+    VoxfabDev::Log::Info("Starting dev");
+
+    VoxfabCore::App app;
+    app.Run();
 }

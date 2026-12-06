@@ -1,5 +1,19 @@
 {
     "dependencies":[
-        "fmt"
+        "spdlog",
+        "glew",
+        "glfw3",
+        "stb",
+        "glm",
+        "assimp",
+        {
+          "name": "glslang",
+          "host": true,
+          "features": ["tools"]
+        },
+        {
+          "name":"imgui",
+          "features":["glfw-binding", "opengl3-binding", "docking-experimental"]
+        }
     ]
 }
