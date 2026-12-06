@@ -5,13 +5,14 @@
     {
       "name": "vs2026",
       "displayName": "Visual Studio 2026 (multi-config)",
-      "description": "One configure for every config: writes build/vs2026/template.slnx and the compile_commands.json clangd reads (build/vs2026/clangd/<Config>). Programs land in out/<Config>",
+      "description": "One configure for every config: writes build/vs2026/voxfab.slnx and the compile_commands.json clangd reads (build/vs2026/clangd/<Config>). Programs land in out/<Config>",
       "generator": "Visual Studio 18 2026",
       "architecture": { "value": "x64", "strategy": "set" },
       "binaryDir": "${sourceDir}/build/${presetName}",
       "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" },
       "cacheVariables": {
-        "CMAKE_CONFIGURATION_TYPES": "Debug;Release;RelWithDebInfo"
+        "CMAKE_CONFIGURATION_TYPES": "Debug;Release;RelWithDebInfo",
+        "CMAKE_RUNTIME_OUTPUT_DIRECTORY": "${sourceDir}/out"
       }
     }
   ],
