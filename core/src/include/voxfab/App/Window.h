@@ -24,9 +24,11 @@ namespace VoxfabCore {
         Window& operator=(Window&&) = delete;
         ~Window();
 
-        [[nodiscard]] bool ShouldClose() const;
-        [[nodiscard]] GLFWwindow* GetNative() const { return mPtr; }
+        bool ShouldClose() const;
+        GLFWwindow* GetNative() const { return mPtr; }
         void SwapBuffers();
         void SetVSync(bool enabled) { glfwSwapInterval(enabled ? 1 : 0); }
+        int GetWidth() const { return mContext.width; }
+        int GetHeight() const { return mContext.height; }
     };
 }; // namespace VoxfabCore

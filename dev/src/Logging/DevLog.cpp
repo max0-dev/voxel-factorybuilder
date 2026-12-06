@@ -5,7 +5,7 @@
 #include <string>
 using namespace VoxfabCore;
 
-void VoxfabDev::Log::Info(const char* msg) {
+void Log::Info(const char* msg) {
 #ifdef VOXFAB_DEBUG
     Logger::AddMessageToBuffer(
         LogMessage{.msg = msg, .level = LogLevel::Info, .src = LogSource::Editor}
@@ -13,7 +13,7 @@ void VoxfabDev::Log::Info(const char* msg) {
     spdlog::info(std::format("[DEV] -> {}", msg));
 #endif
 }
-void VoxfabDev::Log::Info(std::string msg) {
+void Log::Info(std::string msg) {
 #ifdef VOXFAB_DEBUG
     Logger::AddMessageToBuffer(
         LogMessage{.msg = msg, .level = LogLevel::Info, .src = LogSource::Editor}
@@ -22,7 +22,7 @@ void VoxfabDev::Log::Info(std::string msg) {
 #endif
 }
 
-void VoxfabDev::Log::Warn(const char* msg) {
+void Log::Warn(const char* msg) {
 #ifdef VOXFAB_DEBUG
     Logger::AddMessageToBuffer(
         LogMessage{.msg = msg, .level = LogLevel::Warning, .src = LogSource::Editor}
@@ -31,7 +31,7 @@ void VoxfabDev::Log::Warn(const char* msg) {
 #endif
 }
 
-void VoxfabDev::Log::Warn(std::string msg) {
+void Log::Warn(std::string msg) {
 #ifdef VOXFAB_DEBUG
     Logger::AddMessageToBuffer(
         LogMessage{.msg = msg, .level = LogLevel::Warning, .src = LogSource::Editor}
@@ -40,7 +40,7 @@ void VoxfabDev::Log::Warn(std::string msg) {
 #endif
 }
 
-void VoxfabDev::Log::Error(const char* msg) {
+void Log::Error(const char* msg) {
 #ifdef VOXFAB_DEBUG
     Logger::AddMessageToBuffer(
         LogMessage{.msg = msg, .level = LogLevel::Error, .src = LogSource::Editor}
@@ -48,7 +48,7 @@ void VoxfabDev::Log::Error(const char* msg) {
     spdlog::error(std::format("[DEV] -> {}", msg));
 #endif
 }
-void VoxfabDev::Log::Error(std::string msg) {
+void Log::Error(std::string msg) {
 #ifdef VOXFAB_DEBUG
     Logger::AddMessageToBuffer(
         LogMessage{.msg = msg, .level = LogLevel::Error, .src = LogSource::Editor}

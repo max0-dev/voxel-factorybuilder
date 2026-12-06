@@ -10,7 +10,7 @@ project_setup_target(dev)
 
 find_package(imgui CONFIG REQUIRED)
 
-target_include_directories(dev PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_include_directories(dev PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/include)
 
 # fmt comes through core (PUBLIC there).
 target_link_libraries(dev PRIVATE

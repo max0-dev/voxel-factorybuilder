@@ -77,10 +77,14 @@ GLStaticMesh::GLStaticMesh(const aiMesh* mesh) {
         static_cast<unsigned int>(indices.size())
     );
 }
-VoxfabCore::GLStaticMesh::GLStaticMesh(const std::vector<float>& vertices, const std::vector<unsigned int>& indices) {
+VoxfabCore::GLStaticMesh::GLStaticMesh(const std::span<float>& vertices, const std::span<unsigned int>& indices) {
+    // vec3 pos
+    mVAO.GetLayout().PushFloat(3);
+
     mVBO.BufferData(static_cast<GLsizeiptr>(vertices.size() * sizeof(float)), vertices.data());
     mEBO.BufferData(
         static_cast<GLsizeiptr>(indices.size() * sizeof(unsigned int)), indices.data(),
         static_cast<unsigned int>(indices.size())
     );
+    mVAO.AddBuffer(mVBO);
 }

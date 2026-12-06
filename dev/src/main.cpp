@@ -1,9 +1,8 @@
 #include "Logging/DevLog.h"
-#include "voxfab/App/App.h"
+#include "DevApp.h"
 
 int main() {
-    VoxfabDev::Log::Info("Starting dev");
-
-    VoxfabCore::App app;
+    Log::Info("Starting dev");
+    VoxfabDev::DevApp app;
     app.Run();
 }
