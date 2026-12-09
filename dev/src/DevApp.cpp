@@ -1,13 +1,13 @@
 #include "DevApp.h"
-#include "glm/ext/matrix_transform.hpp"
 #include "voxfab/App/Window.h"
 #include "voxfab/Rendering/OpenGL/GLStaticMesh.h"
 #include "voxfab/Input/InputManager.h"
+#include <cmath>
 #include <imgui.h>
 #include <imgui_internal.h>
 #include <imgui_impl_glfw.h>
 #include <imgui_impl_opengl3.h>
-#include "voxfab/Scene/Voxel.h"
+#include <limits>
 
 using namespace VoxfabDev;
 using namespace VoxfabCore;
@@ -34,6 +34,15 @@ static unsigned int cubeIndices[] = {
 
 void DevApp::Update(double dt) {
     mCamera.OnUpdate(dt);
+
+	const auto& pos = mCamera.GetPosition();
+	int chunk_x = std::floor((pos.x / CHUNK_SIZE_X));
+	int chunk_y = std::floor((pos.y / CHUNK_SIZE_Y));
+	int chunk_z = std::floor((pos.z / CHUNK_SIZE_Z));
+
+	mVoxelMap.GenerateChunksAt(chunk_x, chunk_y, chunk_z, 16);
+
+	mVoxelMap.ProcessScheduledChunks();
 }
 
 void DevApp::Render() {    
@@ -46,23 +55,22 @@ void DevApp::Render() {
 }
 void VoxfabDev::DevApp::RenderScene() {
     
-    static VoxelChunk testChunk;
-    static bool init = false;
-    if(!init) {
-        testChunk.voxels.fill(1);
-        testChunk.BuildMesh();
-    }
-
     mCamera.UpdateViewMatrix();
     mVoxelShader.Bind();
-    mVoxelShader.Set("model", glm::identity<glm::mat4>());
     mVoxelShader.Set("view", mCamera.GetViewMatrix());
     mVoxelShader.Set("proj", mCamera.GetProjectionMatrix());
     mVoxelShader.Set("color", glm::vec3(1.0, 1.0, 1.0));
-    testChunk.mesh->GetVAO().Bind();
-    testChunk.mesh->GetEBO().Bind();
-    glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
-    glDrawElements(GL_TRIANGLES, testChunk.mesh->GetEBO().GetCount(), GL_UNSIGNED_INT, 0);
+    
+	mVoxelMap.ProcessUploadQueue();
+
+    for(const auto& chunk : mVoxelMap.GetDrawList()) {
+        mVoxelShader.Set("model", chunk->modelMatrix);
+        chunk->mesh->GetVAO().Bind();
+        chunk->mesh->GetEBO().Bind();
+        glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+        glDrawElements(GL_TRIANGLES, chunk->mesh->GetEBO().GetCount(), GL_UNSIGNED_INT, 0);
+    }
+
 }
 void VoxfabDev::DevApp::RenderUI() {
 
@@ -235,7 +243,7 @@ VoxfabDev::DevApp::DevApp() : mVoxelShader("res/shaders/voxel.vert", "res/shader
 	c[ImGuiCol_DockingEmptyBg] = Hex(0x1E1E1E);
 #endif
 
-    ImGui_ImplGlfw_InitForOpenGL(mWindow->GetNative(), true);
+	ImGui_ImplGlfw_InitForOpenGL(mWindow->GetNative(), true);
     bool imgui_init = ImGui_ImplOpenGL3_Init("#version 460");
     assert(imgui_init);
 }

@@ -1,0 +1,74 @@
+#pragma once
+#include "voxfab/Rendering/OpenGL/GLStaticMesh.h"
+#include <array>
+#include <cstdint>
+#include <memory>
+#include <glm/glm.hpp>
+
+namespace VoxfabCore {
+    constexpr unsigned int CHUNK_SIZE_X = 16;
+    constexpr unsigned int CHUNK_SIZE_Y = 16;
+    constexpr unsigned int CHUNK_SIZE_Z = 16;
+
+    constexpr float VOXEL_VERTICES[] = {
+        // +X (Right)
+        1.0f, 0.0f, 1.0f,
+        1.0f, 0.0f, 0.0f,
+        1.0f, 1.0f, 0.0f,
+        1.0f, 1.0f, 1.0f,
+
+        // -X (Left)
+        0.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 1.0f,
+        0.0f, 1.0f, 1.0f,
+        0.0f, 1.0f, 0.0f,
+
+        // +Y (Top)
+        0.0f, 1.0f, 1.0f,
+        1.0f, 1.0f, 1.0f,
+        1.0f, 1.0f, 0.0f,
+        0.0f, 1.0f, 0.0f,
+
+        // -Y (Bottom)
+        0.0f, 0.0f, 0.0f,
+        1.0f, 0.0f, 0.0f,
+        1.0f, 0.0f, 1.0f,
+        0.0f, 0.0f, 1.0f,
+
+        // +Z (Front)
+        0.0f, 0.0f, 1.0f,
+        1.0f, 0.0f, 1.0f,
+        1.0f, 1.0f, 1.0f,
+        0.0f, 1.0f, 1.0f,
+
+        // -Z (Back)
+        1.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f,
+        1.0f, 1.0f, 0.0f,
+    };
+    enum VoxelFace {
+        PosX = 0,
+        NegX,
+        PosY,
+        NegY,
+        PosZ,
+        NegZ
+    };
+
+    uint64_t PackData(int x, int y, int z);
+    void UnpackData(uint64_t data, int* x, int* y, int* z);
+    
+    struct VoxelChunk {
+        std::array<unsigned int, CHUNK_SIZE_X * CHUNK_SIZE_Y * CHUNK_SIZE_Z> voxels;
+        std::unique_ptr<GLStaticMesh> mesh;
+        uint64_t worldPos;
+        glm::mat4 modelMatrix;
+        void BuildMesh();
+        std::vector<float> mVbo;
+        std::vector<unsigned int> mEbo;
+        void UploadMesh();
+        char CreateBitmask(int x, int y, int z);
+        std::weak_ptr<VoxelChunk> n_px, n_nx, n_py, n_ny, n_pz, n_nz;
+    };
+}
