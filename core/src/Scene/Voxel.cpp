@@ -174,4 +174,11 @@ void VoxelChunk::BuildMesh() {
 void VoxelChunk::UploadMesh() {
     if(mVbo.empty() || mEbo.empty()) { return; }
     mesh = std::make_unique<GLStaticMesh>(mVbo, mEbo);
+    mVbo.clear();
+    mEbo.clear();
+}
+void VoxfabCore::VoxelChunk::ReleaseMesh() {
+    mesh.release();
+    state &= ~ChunkState::Meshed;
+    state &= ~ChunkState::Scheduled;
 }

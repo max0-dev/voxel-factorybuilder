@@ -40,9 +40,8 @@ void DevApp::Update(double dt) {
 	int chunk_y = std::floor((pos.y / CHUNK_SIZE_Y));
 	int chunk_z = std::floor((pos.z / CHUNK_SIZE_Z));
 
-	mVoxelMap.GenerateChunksAt(chunk_x, chunk_y, chunk_z, 16);
-
-	mVoxelMap.ProcessScheduledChunks();
+	mVoxelMap.UpdateCenter(chunk_x, chunk_y, chunk_z);
+	mVoxelMap.OnUpdate();
 }
 
 void DevApp::Render() {    
@@ -60,8 +59,6 @@ void VoxfabDev::DevApp::RenderScene() {
     mVoxelShader.Set("view", mCamera.GetViewMatrix());
     mVoxelShader.Set("proj", mCamera.GetProjectionMatrix());
     mVoxelShader.Set("color", glm::vec3(1.0, 1.0, 1.0));
-    
-	mVoxelMap.ProcessUploadQueue();
 
     for(const auto& chunk : mVoxelMap.GetDrawList()) {
         mVoxelShader.Set("model", chunk->modelMatrix);
@@ -101,7 +98,10 @@ void VoxfabDev::DevApp::RenderUI() {
 
     ImGui::Begin("Debug Window");
     ImGui::Text("FPS:%d", static_cast<int>(1.0 / GetDeltaTime()));
-    ImGui::End();
+	ImGui::Text("Chunk register:%llu", mVoxelMap.GetChunkRegister()->size());
+	ImGui::Text("Scheduled Chunks:%llu", mVoxelMap.GetScheduledChunks()->size());
+	ImGui::Text("Draw list:%llu", mVoxelMap.GetDrawList()->size());
+	ImGui::End();
 
     ImGui::Render();
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());

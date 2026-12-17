@@ -103,7 +103,7 @@ VoxfabCore::Window::Window(WindowContext context) : mContext(std::move(context))
         glViewport(0, 0, width, height);
     });
 
-    // glEnable(GL_CULL_FACE);
+    glEnable(GL_CULL_FACE);
     // glEnable(GL_MULTISAMPLE);  
 }
 
